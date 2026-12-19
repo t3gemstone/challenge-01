@@ -1,0 +1,24 @@
+{
+  "metrik_adi": "kapili_isabet_orani_50m",
+  "metrik_degeri": 1.0,
+  "fps": 211.61,
+  "gecikme_ort_ms": 4.73,
+  "gecikme_p95_ms": 4.85,
+  "ornek_sayisi": 132,
+  "ek_metrikler": {
+    "kilit_sayisi": 13,
+    "kilit_orani": 0.0985,
+    "kapili_medyan_hata_m": 25.58,
+    "kapili_isabet_orani_25m": 0.4615,
+    "kapili_isabet_orani_50m": 1.0,
+    "kapisiz_medyan_hata_m": 54.97,
+    "kapisiz_isabet_orani_50m": 0.4773,
+    "kapisiz_isabet_orani_100m": 0.6212,
+    "tek_xfeat_npu_ort_ms": 4.73,
+    "tek_xfeat_npu_fps": 211.6,
+    "harita_db_olusturma_sn": 14.4,
+    "harita_karo_sayisi": 441,
+    "tidl_kullanildi": 1,
+    "guven_esigi_inlier": 20
+  }
+}
