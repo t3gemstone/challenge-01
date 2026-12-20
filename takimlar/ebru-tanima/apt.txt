@@ -1,0 +1,1 @@
+# Ek sistem paketi gerekmez (GStreamer ve OpenCV referans ortamda hazır gelir).

@@ -1,0 +1,32 @@
+{
+  "battal": {
+    "ad": "Battal ebru",
+    "kisa": "En temel ebru: boyalar teknede serpilip hiç dokunulmadan kâğıda alınır.",
+    "bilgi": "Ebrunun ilk ve en yalın türüdür; diğer bütün türler battal zemin üzerine yapılır. Taş ebru da denir. Damlaların birbirini itmesiyle oluşan benekli, taşa benzer bir doku verir.",
+    "teknik": "Fırça ile serpme"
+  },
+  "tarak": {
+    "ad": "Tarak ebru",
+    "kisa": "Battal zemin önce bizle gel-git yapılır, sonra sık dişli bir tarakla çekilir.",
+    "bilgi": "Düzenli, tekrar eden dalga ya da yelpaze dizileri oluşur. Avrupa'da 'combed marbling' olarak kitap kapaklarında çok kullanılmıştır.",
+    "teknik": "Biz + tarak"
+  },
+  "bulbul_yuvasi": {
+    "ad": "Bülbül yuvası",
+    "kisa": "Gel-git yapılmış zemin üzerinde biz ile küçük sarmallar çizilir.",
+    "bilgi": "Sarmalların kuş yuvasına benzemesinden adını alır. Taraklı zemin üstüne düzenli sıralar hâlinde helezonlar yapılır.",
+    "teknik": "Gel-git + biz ile sarmal"
+  },
+  "sal": {
+    "ad": "Şal ebru",
+    "kisa": "Gel-git zemin üzerinde biz ile kıvrımlı, şal desenini andıran motifler oluşturulur.",
+    "bilgi": "Kaşmir şallarındaki damla (buta) motiflerine benzediği için bu adı almıştır. Sarmalların yönü ve aralığı değiştirilerek çeşitlendirilir.",
+    "teknik": "Gel-git + biz ile kıvrım"
+  },
+  "cicekli": {
+    "ad": "Çiçekli ebru",
+    "kisa": "Su yüzeyine damlatılan boyalarla lale, karanfil, papatya gibi çiçekler yapılır.",
+    "bilgi": "Necmeddin Okyay'ın (1883–1976) geliştirdiği bilinen türdür. Battal zemin üzerine damla ve biz hareketleriyle çiçek biçimleri verilir.",
+    "teknik": "Damlatma + biz"
+  }
+}
