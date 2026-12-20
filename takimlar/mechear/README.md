@@ -84,7 +84,7 @@ Hızlandırıcılı / yalnız CPU karşılaştırması: TIDL derlemesi henüz ya
 
 ## Demo videosu
 
-YouTube bağlantısı: eklenecek
+YouTube bağlantısı: <https://www.youtube.com/shorts/38grgd-8Htc>
 
 Videoda kart, USB mikrofon ve HDMI ekran üzerinde canlı çalışan arayüz görülür; sesler ortamda gerçek zamanlı üretilir, test setindeki kayıtlar kullanılmaz.
 
