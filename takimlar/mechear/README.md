@@ -64,12 +64,12 @@ sudo python3 olcum/calistir.py --takim mechear
 
 | | O1 (Cortex-A53, CPU) | PC (Apple M2 Pro, CPU, yalnızca karşılaştırma) |
 |---|---|---|
-| Makro F1 | O1 ölçümü eklenecek | 0,8755 |
-| Doğruluk | O1 ölçümü eklenecek | 0,8564 |
-| FPS (4 sn'lik pencere/sn) | O1 ölçümü eklenecek | 98,2 |
-| Gecikme ortalama / p95 (ms) | O1 ölçümü eklenecek | 10,2 / 10,5 |
+| Makro F1 | 0,8755 | 0,8755 |
+| Doğruluk | 0,8564 | 0,8564 |
+| FPS (4 sn'lik pencere/sn) | 3,21 | 98,2 |
+| Gecikme ortalama / p95 (ms) | 311,4 / 333,6 | 10,2 / 10,5 |
 
-Doğruluk metrikleri platformdan bağımsızdır (aynı ONNX modeli, aynı NumPy öznitelikleri); kartta yalnızca süreler değişir. Canlı uygulama her 0,5 sn'de son 4 sn'yi sınıflandırır, yani gerçek zamanlı çalışmak için 2 FPS yeterlidir.
+O1'de `calistir.py` durumu `basarili`. Doğruluk metrikleri O1 ve PC'de birebir aynıdır (aynı ONNX modeli, aynı NumPy öznitelikleri); yalnızca süreler değişir. O1'de bir kaydın 311 ms'lik gecikmesinin ~47 ms'si log-mel, ~264 ms'si CNN'dir; CNN'in TIDL'e taşınması planlanan hızlanmanın ana kaynağıdır. Canlı uygulama her 0,5 sn'de son 4 sn'yi sınıflandırır, yani gerçek zamanlı çalışmak için 2 FPS yeterlidir.
 
 Daha geniş PC değerlendirmesi (`training/v2_online_pc/`, 10 659 test örneği, platform gürültüsüyle karıştırılmış):
 
