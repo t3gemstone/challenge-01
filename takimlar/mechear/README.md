@@ -101,7 +101,7 @@ Claude (Anthropic): kod incelemesi, hata ayıklama ve teslim dosyalarının (de�
 - **Takım:** MechEar
 - **Takım Kaptanı:** Muhammed-Ali-Isaoglu
 - **Üyeler:** eklenecek
-- **Danışman:** eklenecek
+- **Danışman:** yok
 - **Lisans:** Bu repodaki çalışmalar referans repodaki lisans koşullarına tabidir; [LICENSE](LICENSE) dosyasına bakın.
 - **Üçüncü taraf model, veri seti ve kütüphaneler:**
   - Veri setleri: UrbanSound8K (CC BY-NC 3.0), ESC-50 (CC BY-NC 3.0), FLEURS (CC BY 4.0), DroneAudioSet (kaynak sayfasındaki lisans), DVIDS kayıtları (ABD kamu malı) ve Creative Commons lisanslı paletli araç kayıtları. Test setindeki kayıtlar UrbanSound8K, ESC-50 ve FLEURS'tandır; lisansları aynen geçerlidir.
