@@ -1,0 +1,12 @@
+true \ predicted,air_conditioner,car_horn,dog_bark,drilling,engine_idling,gun_shot,jackhammer,siren,speech_en,speech_tr,street_music
+air_conditioner,660,23,8,94,61,0,79,98,2,2,73
+car_horn,8,363,5,11,17,1,4,6,1,1,34
+dog_bark,26,8,978,33,10,9,3,27,8,7,79
+drilling,55,11,11,816,17,1,23,117,5,0,44
+engine_idling,189,25,17,69,577,2,99,83,1,6,43
+gun_shot,3,2,4,11,3,306,1,12,2,3,5
+jackhammer,0,3,0,33,32,3,967,12,0,1,5
+siren,104,33,133,34,14,7,1,624,3,1,47
+speech_en,10,0,24,12,1,8,0,12,833,175,25
+speech_tr,13,9,7,15,10,4,1,19,320,671,31
+street_music,28,12,11,49,7,3,3,52,11,10,914

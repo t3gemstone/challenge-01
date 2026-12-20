@@ -1,0 +1,116 @@
+{
+  "checkpoint": "runs/v2_online/best.pt",
+  "split": "test",
+  "overall": {
+    "n": 10659,
+    "macro_f1": 0.7317,
+    "accuracy": 0.7232
+  },
+  "raw": {
+    "n": 969,
+    "macro_f1": 0.8418,
+    "accuracy": 0.8328
+  },
+  "by_noise": {
+    "drone": {
+      "n": 4845,
+      "macro_f1": 0.7664,
+      "accuracy": 0.7581
+    },
+    "tank": {
+      "n": 4845,
+      "macro_f1": 0.6745,
+      "accuracy": 0.6665
+    }
+  },
+  "by_snr": [
+    {
+      "noise_type": "drone",
+      "snr_db": -10.0,
+      "n": 969,
+      "macro_f1": 0.6535,
+      "accuracy": 0.6429
+    },
+    {
+      "noise_type": "drone",
+      "snr_db": -5.0,
+      "n": 969,
+      "macro_f1": 0.7199,
+      "accuracy": 0.7121
+    },
+    {
+      "noise_type": "drone",
+      "snr_db": 0.0,
+      "n": 969,
+      "macro_f1": 0.8069,
+      "accuracy": 0.7967
+    },
+    {
+      "noise_type": "drone",
+      "snr_db": 5.0,
+      "n": 969,
+      "macro_f1": 0.8172,
+      "accuracy": 0.8111
+    },
+    {
+      "noise_type": "drone",
+      "snr_db": 10.0,
+      "n": 969,
+      "macro_f1": 0.8352,
+      "accuracy": 0.8277
+    },
+    {
+      "noise_type": "tank",
+      "snr_db": -10.0,
+      "n": 969,
+      "macro_f1": 0.4511,
+      "accuracy": 0.4448
+    },
+    {
+      "noise_type": "tank",
+      "snr_db": -5.0,
+      "n": 969,
+      "macro_f1": 0.6259,
+      "accuracy": 0.6151
+    },
+    {
+      "noise_type": "tank",
+      "snr_db": 0.0,
+      "n": 969,
+      "macro_f1": 0.7054,
+      "accuracy": 0.7007
+    },
+    {
+      "noise_type": "tank",
+      "snr_db": 5.0,
+      "n": 969,
+      "macro_f1": 0.7849,
+      "accuracy": 0.7792
+    },
+    {
+      "noise_type": "tank",
+      "snr_db": 10.0,
+      "n": 969,
+      "macro_f1": 0.8022,
+      "accuracy": 0.7926
+    }
+  ],
+  "f1_per_class": {
+    "air_conditioner": 0.6011,
+    "car_horn": 0.7723,
+    "dog_bark": 0.8198,
+    "drilling": 0.7167,
+    "engine_idling": 0.6204,
+    "gun_shot": 0.8793,
+    "jackhammer": 0.8646,
+    "siren": 0.6049,
+    "speech_en": 0.7288,
+    "speech_tr": 0.6788,
+    "street_music": 0.7617
+  },
+  "speech_detection": {
+    "precision": 0.969,
+    "recall": 0.9086
+  },
+  "language_accuracy_given_speech_detected": 0.7524
+}

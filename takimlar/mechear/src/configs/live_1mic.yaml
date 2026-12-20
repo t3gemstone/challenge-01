@@ -1,0 +1,47 @@
+# Live run with ONE USB microphone (plughw:CARD=UC02,DEV=0), read through arecord.
+# Run from src/:  sudo python3 app/main.py --config configs/live_1mic.yaml --source mic --autostart
+# With a single channel the direction panel stays off by itself (direction finding needs the planned mic array).
+model: ../model/model.onnx        # relative to src/
+
+engine:
+  threads: 2                       # CPU threads for ONNX Runtime
+  tidl_options:                    # used only when the "Accelerator" engine is selected
+    artifacts_folder: ../model/tidl_artifacts   # not built yet: TIDL is planned work
+    # tidl_tools_path: /opt/...    # set if the board's runtime asks for it
+
+audio:
+  sample_rate: 16000              # what the model receives
+  capture_rate: 44100              # what the McASP0 card really delivers; resampled to sample_rate in software
+  block_ms: 100
+  device: "plughw:CARD=UC02,DEV=0"
+  backend: arecord                 # read through arecord: PortAudio stalls on this card
+  capture_format: S24_LE           # what the card offers (S16_LE or S24_LE)
+  channels: 2                      # the I2S frame always has two slots, so two are opened
+  channel_map: [0]                 # only slot 0 is wired; use [1] instead if L/R went to 3.3 V
+  file: null                       # wav for the File source (also set by the Load File button)
+
+classifier:
+  hop_s: 0.5                       # a new decision every 0.5 s on the last 4 s
+  smoothing: 0.5                   # 0 = no smoothing over time, closer to 1 = slower and steadier
+  threshold: 0.55                  # minimum probability to report an event
+  min_level_dbfs: -55.0            # below this level the input counts as silence
+  target_rms_dbfs: -22.0           # windows are brought to the level range used in training
+  max_gain_db: 40.0
+
+doa:
+  enabled: true
+  mic_angles_deg: [0, 45, 90, 135, 180, 225, 270, 315]   # clockwise from forward, M1..M8
+  radius_m: 0.055                  # half of the cylinder's outer diameter
+  model: cylinder                  # cylinder | free
+  calibration: null                # .npz with measured delays; overrides model when set
+  band_hz: [300, 4000]
+  step_deg: 5
+  window_s: 0.4
+  hop_s: 0.2
+
+sim:                               # Simulation source: dataset clips arriving from changing directions
+  clips_dir: dataset/processed/v1/test/raw
+  noise_file: null                 # e.g. dataset/tank/dvids/dvids_518842.wav
+  snr_db: 0.0
+  azimuth_step_deg: 45
+  model: cylinder

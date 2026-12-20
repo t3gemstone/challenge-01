@@ -1,0 +1,9 @@
+# Packages for the live application (app/main.py) on the T3 Gemstone O1 or on a PC.
+# On the board use the onnxruntime that ships with t3-gem-o1-edgeai (it carries the TIDL
+# provider); do not replace it with the PyPI build.
+numpy
+pyyaml
+soundfile        # needs libsndfile1 (apt)
+sounddevice      # needs libportaudio2 (apt); only for the Microphone source
+PySide6
+onnxruntime      # PC only, see the note above

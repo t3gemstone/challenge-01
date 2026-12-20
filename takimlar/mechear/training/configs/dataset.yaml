@@ -1,0 +1,80 @@
+# MechEar dataset preparation config. All paths are relative to the project root.
+name: v1
+output_dir: dataset/processed
+sample_rate: 16000
+clip_seconds: 4.0
+seed: 2026
+
+# Unified label set. Each class lists the source labels that are merged into it.
+#   us8k  -> "class" column of UrbanSound8K.csv
+#   esc50 -> "category" column of esc50.csv
+#   librispeech -> the single pseudo-label "speech"
+#   fleurs -> language codes (tr_tr, en_us)
+# children_playing (UrbanSound8K) is intentionally left out.
+# airplane, chainsaw, glass_breaking, helicopter and train (ESC-50 only, 40 clips each) were
+# removed after the first baseline: too few clips to learn (F1 0.05-0.40).
+classes:
+  air_conditioner: {us8k: [air_conditioner]}
+  car_horn:        {us8k: [car_horn],      esc50: [car_horn]}
+  dog_bark:        {us8k: [dog_bark],      esc50: [dog]}
+  drilling:        {us8k: [drilling]}
+  engine_idling:   {us8k: [engine_idling], esc50: [engine]}
+  gun_shot:        {us8k: [gun_shot]}
+  jackhammer:      {us8k: [jackhammer]}
+  siren:           {us8k: [siren],         esc50: [siren]}
+  street_music:    {us8k: [street_music]}
+  # Speech is split by language. Both languages come from the same corpus (FLEURS) so that the model
+  # cannot tell them apart by recording conditions. To train a single "human voice" class instead,
+  # replace the two lines below with:   human_voice: {fleurs: [tr_tr, en_us]}
+  speech_en:       {fleurs: [en_us]}
+  speech_tr:       {fleurs: [tr_tr]}
+
+sources:
+  us8k:
+    root: dataset/urbansound8k
+    folds: {train: [1, 2, 3, 4, 5, 6, 7, 8], val: [9], test: [10]}
+  esc50:
+    root: dataset/esc50
+    folds: {train: [1, 2, 3], val: [4], test: [5]}
+  fleurs:                                              # Google FLEURS, CC BY 4.0, 16 kHz read speech
+    root: dataset/fleurs
+    min_seconds: 4.0
+    clips: {train: 800, val: 100, test: 100}           # per language, gender-balanced where possible
+    splits: {train: train, val: dev, test: test}       # official FLEURS splits
+  librispeech:                                         # not mapped to a class at the moment (kept for cross-corpus checks)
+    root: dataset/librispeech/LibriSpeech
+    min_seconds: 4.0                                   # only utterances that fill a whole clip
+    clips_per_speaker: {train: 20, val: 5, test: 5}
+    splits:                                            # no speaker appears in more than one split
+      train: {subset: dev-clean}                       # 40 speakers
+      val:   {subset: test-clean, speakers: first_half}    # 20 speakers
+      test:  {subset: test-clean, speakers: second_half}   # 20 other speakers
+
+# Overlay settings. Every clip is always written once as "raw" (no noise).
+overlay:
+  train: {mixes_per_noise: 1, snr_range_db: [-10, 10]}   # one random-SNR mix per noise type
+  val:   {mixes_per_noise: 1, snr_range_db: [-10, 10]}
+  test:  {snr_grid_db: [-10, -5, 0, 5, 10]}             # every clip at every SNR, per noise type
+
+# Noise pools. Splits are made per RECORDING so no noise recording is shared between splits.
+noise:
+  drone:
+    root: dataset/droneaudioset/wav
+    # DroneAudioSet has File1..File6 + silence per (drone, mic distance, throttle) condition.
+    split_by_name: {test: ["-File6."], val: ["-File5."]}   # everything else -> train
+  tank:
+    roots:
+      - dataset/tank/dvids
+      - dataset/tank/youtube_cc
+      - dataset/tank/raw
+    segments_csv: dataset/tank/nonspeech_segments.csv     # speech-free intervals (dvids / youtube_cc)
+    exclude:            # not platform noise: weapon sounds, aquarium, clips shorter than a window
+      - tank-shots
+      - distant-tank-shots
+      - anti-tank-missiles
+      - fish-tank
+      - tank-reload
+      - tank-turret-rotate
+    split_by_name:
+      test: [dvids_954729, dvids_897660, dvids_518842, CAT323FExcavator]
+      val:  [dvids_841851, dvids_891041, yt_v19u2_lcC-0]
