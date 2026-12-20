@@ -100,7 +100,7 @@ Claude (Anthropic): kod incelemesi, hata ayıklama ve teslim dosyalarının (de�
 
 - **Takım:** MechEar
 - **Takım Kaptanı:** Muhammed-Ali-Isaoglu
-- **Üyeler:** eklenecek
+- **Üyeler:** Muhammed-Ali-Isaoglu (kaptan), sametkaya
 - **Danışman:** yok
 - **Lisans:** Bu repodaki çalışmalar referans repodaki lisans koşullarına tabidir; [LICENSE](LICENSE) dosyasına bakın.
 - **Üçüncü taraf model, veri seti ve kütüphaneler:**
