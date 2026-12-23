@@ -1,0 +1,37 @@
+== 2026-12-20T02:15:17+03:00 dal=prova-20ara
+HEAD 1d42ef9edbc5e33fef8742c5cf2e6ff6f87a9eb9
+status: 0 degisiklik
+3c2f2fd8bf002dc9ca0d7fd6aad3407d8f8e6d31f55a1434f3fe63a12b90fc9a  takimlar/knowledge/model/drone_mn10.onnx
+36df252f7949b18c3cb3b1da06499f10c9b1d5e54e194415651c200b8d898299  takimlar/knowledge/model/artifacts/subgraph_0_tidl_io_1.bin
+193d14f1576388b6c61aea01390340318202b2152070565500ffac5eeb0037e5  takimlar/knowledge/model/artifacts/subgraph_0_tidl_net.bin
+== kontrol.py
+
+knowledge: uygun
+
+1 takım denetlendi; hepsi şablona uygun.
+kontrol cikis 0
+== paket_kontrol.py
+drone_yok / itu_aris_ccby: 6
+drone_yok / svanstrom_cc0: 46
+Paket kontrolü: 0 hata
+paket cikis 0
+== kart_testi --on-kontrol
+on-kontrol cikis 0
+  4507.726632 s: DDR_SHARED_MEM: Free's : 7 free's  of 10724068 bytes 
+  4507.726636 s: DDR_SHARED_MEM: Open's : 0 allocs  of 0 bytes 
+  4507.726651 s: MEM: Deinit ... Done !!!
+APP: Deinit ... Done !!!
+Ön kontrol tamamlandı. Mikrofon akışı ve jüri paketi denenmedi. kart_sonuclari/20261220_021525
+== calistir.py (internetsiz)
+1 takım değerlendirilecek; çıktı: /home/gemstone/juri-20ara-1/sonuclar
+[1/1] knowledge ...
+      basarili: drone_F1_klip = 0.9345
+
+Özet:
+  knowledge  basarili           drone_F1_klip = 0.9345
+
+Sonuçlar: /home/gemstone/juri-20ara-1/sonuclar/ozet.csv
+calistir cikis 0
+takim,durum,metrik_adi,metrik_degeri,fps,gecikme_ort_ms,gecikme_p95_ms,ornek_sayisi,ek_metrikler,kurulum_sn,calistirma_sn,commit,commit_disi_degisiklik,hata
+knowledge,basarili,drone_F1_klip,0.9345,36.55,27.361,27.511,410,"{""duyarlilik_drone_yakalama"": 0.9318, ""kesinlik"": 0.9371, ""yanlis_alarm_orani"": 0.047, ""dogruluk"": 0.9439, ""dengeli_dogruluk"": 0.9424, ""ilk_alarm_sn_ortanca"": 2.0, ""drone_klip"": 176, ""drone_yok_klip"": 234, ""pencere_sayisi"": 8200, ""esik"": 0.9, ""ortalama_sn"": 2.0, ""toplam_sure_sn"": 225.8, ""tidl_aktif"": 1, ""cpu_is_parcacigi"": 0, ""alarm_orani_bocek"": 0.0, ""alarm_orani_doga_hava"": 0.0, ""alarm_orani_drone"": 0.9318, ""alarm_orani_ev_gundelik"": 0.0, ""alarm_orani_helikopter"": 0.0333, ""alarm_orani_insan_hareket"": 0.0, ""alarm_orani_motor_makine"": 0.0526, ""alarm_orani_motosiklet"": 0.0, ""alarm_orani_ortam"": 0.2059, ""alarm_orani_siren"": 0.0, ""alarm_orani_tasit"": 0.025, ""alarm_orani_ucak"": 0.0, ""alarm_orani_uyari_muzik"": 0.0, ""drone_yakalama_6m"": 1.0, ""drone_yakalama_7m"": 1.0, ""drone_yakalama_8m"": 1.0, ""drone_yakalama_9m"": 1.0, ""drone_yakalama_10m"": 1.0, ""drone_yakalama_11m"": 1.0, ""drone_yakalama_13m"": 1.0, ""drone_yakalama_14m"": 1.0, ""drone_yakalama_21m"": 1.0, ""drone_yakalama_22m"": 1.0, ""drone_yakalama_30m"": 1.0, ""drone_yakalama_32m"": 1.0, ""drone_yakalama_36m"": 1.0, ""drone_yakalama_50m"": 0.75, ""drone_yakalama_51m"": 1.0, ""drone_yakalama_54m"": 1.0, ""drone_yakalama_58m"": 1.0, ""drone_yakalama_60m"": 1.0, ""drone_yakalama_70m"": 0.0, ""drone_yakalama_76m"": 0.0, ""drone_yakalama_80m"": 1.0, ""drone_yakalama_100m"": 1.0, ""drone_yakalama_150m"": 0.0, ""drone_yakalama_200m"": 0.5, ""drone_yakalama_250m"": 0.5}",0.37,228.14,1d42ef9edbc5e33fef8742c5cf2e6ff6f87a9eb9,False,
+== bitti 2026-12-20T02:20:29+03:00

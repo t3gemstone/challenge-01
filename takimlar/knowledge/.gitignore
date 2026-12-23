@@ -1,0 +1,14 @@
+# Eğitim verisi ve ara çıktılar repoya girmez (boyut + lisans). Bkz. training/veri_indir.sh
+/data/
+/veri/
+training/ciktilar/
+training/runs/
+*.parquet
+__pycache__/
+# model/artifacts/ (seçilen TIDL derlemesi) repoya girer; denemeler (artifacts8, artifacts16 ...) girmez
+model/artifacts?*/
+kart_sonuclari/
+cikti/
+hiz_olcum.json
+model/*.log
+model/artifacts/tempDir/

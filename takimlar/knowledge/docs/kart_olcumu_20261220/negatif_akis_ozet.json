@@ -1,0 +1,131 @@
+{
+ "ses_dk": 39.0,
+ "klip": 234,
+ "arka_uc": "TIDL (C7x/MMA)",
+ "esik": 0.9,
+ "ortalama_sn": 2.0,
+ "alarm_baslangici": 15,
+ "farkli_klip": 11,
+ "yanlis_alarm_saat": 23.1,
+ "yanlis_alarm_saat_95": [
+  12.9,
+  38.1
+ ],
+ "alarm_suresi_sn": 17.5,
+ "islem_ort_ms": 30.68,
+ "islem_p95_ms": 32.457,
+ "kaynak": {
+  "flip16_ccby": {
+   "dk": 4.8,
+   "alarm": 9,
+   "saatte": 111.7
+  },
+  "fsd50k": {
+   "dk": 25.5,
+   "alarm": 4,
+   "saatte": 9.4
+  },
+  "itu_aris_ccby": {
+   "dk": 1.0,
+   "alarm": 0,
+   "saatte": 0.0
+  },
+  "svanstrom_cc0": {
+   "dk": 7.7,
+   "alarm": 2,
+   "saatte": 15.7
+  }
+ },
+ "olaylar": [
+  {
+   "baslangic_sn": 724.0,
+   "bitis_sn": 724.5,
+   "klip": "drone_yok/helikopter_svan_019.wav",
+   "alt_tur": "helikopter"
+  },
+  {
+   "baslangic_sn": 727.5,
+   "bitis_sn": 730.5,
+   "klip": "drone_yok/helikopter_svan_019.wav",
+   "alt_tur": "helikopter"
+  },
+  {
+   "baslangic_sn": 1057.5,
+   "bitis_sn": 1058.0,
+   "klip": "drone_yok/motor_makine_fsd-178493_001.wav",
+   "alt_tur": "motor_makine"
+  },
+  {
+   "baslangic_sn": 1058.5,
+   "bitis_sn": 1059.0,
+   "klip": "drone_yok/motor_makine_fsd-178493_001.wav",
+   "alt_tur": "motor_makine"
+  },
+  {
+   "baslangic_sn": 1095.0,
+   "bitis_sn": 1097.0,
+   "klip": "drone_yok/motor_makine_fsd-22460_001.wav",
+   "alt_tur": "motor_makine"
+  },
+  {
+   "baslangic_sn": 1385.5,
+   "bitis_sn": 1387.0,
+   "klip": "drone_yok/ortam_flip-arka-09_001.wav",
+   "alt_tur": "ortam"
+  },
+  {
+   "baslangic_sn": 1399.5,
+   "bitis_sn": 1400.5,
+   "klip": "drone_yok/ortam_flip-arka-09_002.wav",
+   "alt_tur": "ortam"
+  },
+  {
+   "baslangic_sn": 1432.0,
+   "bitis_sn": 1433.5,
+   "klip": "drone_yok/ortam_flip-arka-10_002.wav",
+   "alt_tur": "ortam"
+  },
+  {
+   "baslangic_sn": 1436.0,
+   "bitis_sn": 1436.5,
+   "klip": "drone_yok/ortam_flip-arka-10_002.wav",
+   "alt_tur": "ortam"
+  },
+  {
+   "baslangic_sn": 1443.5,
+   "bitis_sn": 1444.0,
+   "klip": "drone_yok/ortam_flip-arka-10_003.wav",
+   "alt_tur": "ortam"
+  },
+  {
+   "baslangic_sn": 1468.0,
+   "bitis_sn": 1470.5,
+   "klip": "drone_yok/ortam_flip-arka-11_001.wav",
+   "alt_tur": "ortam"
+  },
+  {
+   "baslangic_sn": 1479.0,
+   "bitis_sn": 1481.0,
+   "klip": "drone_yok/ortam_flip-arka-11_002.wav",
+   "alt_tur": "ortam"
+  },
+  {
+   "baslangic_sn": 1483.5,
+   "bitis_sn": 1484.0,
+   "klip": "drone_yok/ortam_flip-arka-11_003.wav",
+   "alt_tur": "ortam"
+  },
+  {
+   "baslangic_sn": 1486.5,
+   "bitis_sn": 1487.0,
+   "klip": "drone_yok/ortam_flip-arka-11_003.wav",
+   "alt_tur": "ortam"
+  },
+  {
+   "baslangic_sn": 1943.0,
+   "bitis_sn": 1943.5,
+   "klip": "drone_yok/tasit_fsd-264450_001.wav",
+   "alt_tur": "tasit"
+  }
+ ]
+}

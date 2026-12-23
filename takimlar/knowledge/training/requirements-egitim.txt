@@ -1,0 +1,20 @@
+# Eğitim bilgisayarı (x86 + NVIDIA GPU) için Python paketleri. Kart üzerinde GEREKMEZ.
+# Geliştirmede kullanılan ortam: Python 3.11, CUDA 12.6.
+# Kurulum:
+#   pip install torch==2.14.1 torchaudio==2.11.0 torchvision==0.29.1 --index-url https://download.pytorch.org/whl/cu126
+#   pip install -r training/requirements-egitim.txt
+numpy==2.4.6
+scipy==1.17.1
+librosa==0.11.0
+soundfile==0.14.0
+scikit-learn==1.9.1
+pandas==3.0.6
+pyarrow==26.0.1
+matplotlib==3.11.2
+tqdm==4.70.1
+onnx==1.23.1
+onnxruntime==1.30.0
+onnxsim==0.8.1
+timm==0.9.5
+huggingface_hub==1.33.0
+sounddevice==0.5.6

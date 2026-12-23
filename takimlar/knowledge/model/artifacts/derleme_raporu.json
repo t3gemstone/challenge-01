@@ -1,0 +1,22 @@
+{
+  "bit": 16,
+  "ornek": 64,
+  "logit_max_fark": 0.7773085832595825,
+  "olasilik_max_fark": 0.08722853660583496,
+  "olasilik_ort_fark": 0.021107088774442673,
+  "karar_uyumu": 1.0,
+  "dugum_sayisi": 161,
+  "hizlandiricida": 161,
+  "cpu_da": {},
+  "op_dagilimi": {
+    "Conv": 64,
+    "HardSigmoid": 21,
+    "Mul": 29,
+    "Relu": 19,
+    "Add": 10,
+    "GlobalAveragePool": 9,
+    "Sigmoid": 8,
+    "Flatten": 1
+  },
+  "alt_grafik_sayisi": 1
+}

@@ -1,0 +1,41 @@
+# O1 ortam dokumu, 2026-12-20T01:50:13+03:00
+## /etc/os-release
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+VERSION_ID="22.04"
+## uname -a
+Linux gemstone 6.12.24-ti #1 SMP PREEMPT_RT Sun Nov  1 15:07:41 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
+## Edge AI ve TIDL paketleri (dpkg)
+arm-tidl-j722s 11.0.0-2~ubuntu22.04
+edgeai-apps-utils 11.0.0-1~ubuntu22.04
+edgeai-dl-inferer 11.0.0-2~ubuntu22.04
+edgeai-gst-plugins 11.0.0-1~ubuntu22.04
+edgeai-tiovx-kernels 11.0.0-1~ubuntu22.04
+edgeai-tiovx-modules 11.0.0-1~ubuntu22.04
+gem-t3-gem-o1-bsp 1.0.3-1
+kernel-module-ti-k3-common-6.12.24-ti 6.12.24+git1317499+53c028f880-r0
+kernel-module-ti-k3-dsp-remoteproc-6.12.24-ti 6.12.24+git1317499+53c028f880-r0
+kernel-module-ti-k3-r5-remoteproc-6.12.24-ti 6.12.24+git1317499+53c028f880-r0
+kernel-module-ti-usb-3410-5052-6.12.24-ti 6.12.24+git1317499+53c028f880-r0
+libarchive13:arm64 3.6.0-1ubuntu1.10
+libopencv-flann4.5d:arm64 4.5.4+dfsg-9ubuntu4
+libti-vision-apps-j722s 11.0.0-ubuntu.22.04
+t3-edgeai-firmware 11.0.1
+t3-gem-o1-edgeai 11.0-3~ubuntu22.04
+t3-gstreamer 1.22.12-2~ubuntu22.04
+t3-libtensorflow-lite-dev 2.12-3~ubuntu22.04
+t3-onnxruntime 1.15.0-3~ubuntu22.04
+t3-v4l2-utils 1.28-1~ubuntu22.04
+ti-img-rogue-driver 25.2.6850647-r0
+ti-rpmsg-char 0.6.7-2~ubuntu22.04
+u-boot-t3-gem-o1-env 1:2025.04+git97965+415b470467-r0
+## C7x/R5F uzak islemcileri
+7e000000.dsp running j722s-c71_0-fw
+7e200000.dsp running j722s-c71_1-fw
+79000000.r5f offline j722s-mcu-r5f0_0-fw
+78400000.r5f running j722s-main-r5f0_0-fw
+## Ortam betigi
+SOC: j722s | DEVICE: AM67A | SDK: 11_00_00
+## Python paketleri
+python3 3.10.12 numpy 1.26.4 onnxruntime 1.15.0 ['TIDLExecutionProvider', 'TIDLCompilationProvider', 'CPUExecutionProvider']
+## Imaj surumu notu
+Kartta Gemstone OS Minimal v2026.3 (Imager listesi); juri referansi v2026.1. Edge AI paketi ayni (t3-gem-o1-edgeai 11.0).

@@ -1,0 +1,95 @@
+{
+  "ses_sn": 2340.0,
+  "izleme_sn": 2340.0,
+  "pencere": 4680,
+  "alarm_baslangici": 15,
+  "alarm_suresi_sn": 17.5,
+  "alarm_araliklari_sn": [
+    [
+      724.0,
+      724.5
+    ],
+    [
+      727.5,
+      730.5
+    ],
+    [
+      1057.5,
+      1058.0
+    ],
+    [
+      1058.5,
+      1059.0
+    ],
+    [
+      1095.0,
+      1097.0
+    ],
+    [
+      1385.5,
+      1387.0
+    ],
+    [
+      1399.5,
+      1400.5
+    ],
+    [
+      1432.0,
+      1433.5
+    ],
+    [
+      1436.0,
+      1436.5
+    ],
+    [
+      1443.5,
+      1444.0
+    ],
+    [
+      1468.0,
+      1470.5
+    ],
+    [
+      1479.0,
+      1481.0
+    ],
+    [
+      1483.5,
+      1484.0
+    ],
+    [
+      1486.5,
+      1487.0
+    ],
+    [
+      1943.0,
+      1943.5
+    ]
+  ],
+  "son_baslangiclar_sn": [
+    1943.0,
+    1486.5,
+    1483.5,
+    1479.0,
+    1468.0
+  ],
+  "sinyal_pencere": {
+    "dusuk": 650,
+    "normal": 3979,
+    "sifir": 51
+  },
+  "tampon_tasmasi": 0,
+  "islem_ort_ms": 30.68,
+  "islem_p95_ms": 32.457,
+  "butce_asimi": 0,
+  "drone_yok_beyani": true,
+  "yanlis_alarm_saat": null,
+  "oturum": "7d43409cb41649d08fc7ff70172fbef4",
+  "kaynak": "dosya negatif_akis.wav",
+  "arka_uc": "TIDL (C7x/MMA)",
+  "bitis": "tamamlandi",
+  "esik": 0.9,
+  "ortalama_sn": 2.0,
+  "dusuk_seviye": false,
+  "ortam_ogren_sn": 0
+}

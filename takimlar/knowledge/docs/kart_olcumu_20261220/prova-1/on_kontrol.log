@@ -1,0 +1,64 @@
+[1;32m[INFO] T3 EdgeAI environment successfully loaded![0m
+[1;34mSOC: j722s | DEVICE: AM67A | SDK: 11_00_00[0m
+== Ortam
+1d42ef9edbc5e33fef8742c5cf2e6ff6f87a9eb9
+3c2f2fd8bf002dc9ca0d7fd6aad3407d8f8e6d31f55a1434f3fe63a12b90fc9a  model/drone_mn10.onnx
+36df252f7949b18c3cb3b1da06499f10c9b1d5e54e194415651c200b8d898299  model/artifacts/subgraph_0_tidl_io_1.bin
+193d14f1576388b6c61aea01390340318202b2152070565500ffac5eeb0037e5  model/artifacts/subgraph_0_tidl_net.bin
+Linux gemstone 6.12.24-ti #1 SMP PREEMPT_RT Sun Nov  1 15:07:41 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+ii  t3-gem-o1-edgeai 11.0-3~ubuntu22.04 arm64        T3 EdgeAI development package with necessary libraries, header files and tools
+onnxruntime 1.15.0 ['TIDLExecutionProvider', 'TIDLCompilationProvider', 'CPUExecutionProvider']
+numpy 1.26.4
+artifacts: 5 dosya
+Ses cihazları:
+LED'ler: ACT GREEN MIPI_SWITCH_OE MIPI_SWITCH_SEL PWR RED mmc0:: mmc1:: mmc2:: 
+
+== Hız: TIDL ile CPU karşılaştırması
+  drone_mn10 · CPU (1 iş parçacığı): 81.37 ms
+  drone_mn10 · CPU (4 iş parçacığı): 54.50 ms
+  drone_mn10 · TIDL (C7x/MMA): 19.79 ms
+
+Makine: aarch64, 4 çekirdek | sağlayıcılar: TIDLExecutionProvider, TIDLCompilationProvider, CPUExecutionProvider
+log-mel (numpy, CPU): ort 6.88 ms, p95 7.19 ms
+
+| Model nerede | Model ort / p95 (ms) | Pencere başına toplam (ms) | Pencere başına CPU zamanı (ms) | Gerçek zamanda CPU payı | float32 CPU'dan en büyük olasılık farkı |
+|---|---|---|---|---|---|
+| drone_mn10 · CPU (1 iş parçacığı) | 81.37 / 82.32 | 88.25 | 88.06 | %17.6 | 0.0000 |
+| drone_mn10 · CPU (4 iş parçacığı) | 54.50 / 102.57 | 61.38 | 205.65 | %41.1 | 0.0000 |
+| drone_mn10 · TIDL (C7x/MMA) | 19.79 / 19.88 | 26.67 | 7.67 | %1.5 | 0.1030 |
+
+Kaydedildi: kart_sonuclari/20261220_021525/hiz_olcum.json
+libtidl_onnxrt_EP loaded 0xaaaaf1dddb40 
+Final number of subgraphs created are : 1, - Offloaded Nodes - 161, Total Nodes - 161 
+APP: Init ... !!!
+  4443.726194 s: MEM: Init ... !!!
+  4443.726268 s: MEM: Initialized DMA HEAP (fd=5) !!!
+  4443.726501 s: MEM: Init ... Done !!!
+  4443.726520 s: IPC: Init ... !!!
+  4443.739662 s: IPC: Init ... Done !!!
+REMOTE_SERVICE: Init ... !!!
+REMOTE_SERVICE: Init ... Done !!!
+  4443.757343 s: GTC Frequency = 200 MHz
+APP: Init ... Done !!!
+  4443.757502 s:  VX_ZONE_INFO: Globally Enabled VX_ZONE_ERROR
+  4443.757508 s:  VX_ZONE_INFO: Globally Enabled VX_ZONE_WARNING
+  4443.757513 s:  VX_ZONE_INFO: Globally Enabled VX_ZONE_INFO
+  4443.762862 s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target MPU-0 
+  4443.763236 s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target MPU-1 
+  4443.763543 s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target MPU-2 
+  4443.763813 s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target MPU-3 
+  4443.763824 s:  VX_ZONE_INFO: [tivxInitLocal:202] Initialization Done !!!
+  4443.763846 s:  VX_ZONE_INFO: Globally Disabled VX_ZONE_INFO
+APP: Deinit ... !!!
+REMOTE_SERVICE: Deinit ... !!!
+REMOTE_SERVICE: Deinit ... Done !!!
+  4507.725309 s: IPC: Deinit ... !!!
+  4507.726587 s: IPC: DeInit ... Done !!!
+  4507.726618 s: MEM: Deinit ... !!!
+  4507.726627 s: DDR_SHARED_MEM: Alloc's: 7 alloc's of 10724068 bytes 
+  4507.726632 s: DDR_SHARED_MEM: Free's : 7 free's  of 10724068 bytes 
+  4507.726636 s: DDR_SHARED_MEM: Open's : 0 allocs  of 0 bytes 
+  4507.726651 s: MEM: Deinit ... Done !!!
+APP: Deinit ... Done !!!
+Ön kontrol tamamlandı. Mikrofon akışı ve jüri paketi denenmedi. kart_sonuclari/20261220_021525

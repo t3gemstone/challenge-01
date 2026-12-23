@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>KnowlEdge · Akustik ölçüm raporu</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--line:#253849;--soft:#a4b8ca;--mint:#5eeac8;--red:#ff916f}
+body{background:#08131e;color:#ecf5ff;margin:0;font:15px/1.5 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1140px;margin:auto;padding:30px 4%}
+header,.row,.legend{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header{border-bottom:1px solid var(--line);padding-bottom:20px;color:var(--soft)}
+.logo{font-size:21px;font-weight:650;letter-spacing:-.8px;color:white;display:flex;align-items:center;gap:10px}
+h1{font-size:clamp(24px,4vw,38px);letter-spacing:-1.3px;line-height:1.15;margin:28px 0 8px}
+h2{font-size:18px;margin:0;letter-spacing:-.3px}
+p{color:var(--soft);margin:0 0 16px}
+section{border:1px solid var(--line);background:#0d1d2c;border-radius:16px;padding:22px;margin:18px 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+small,.legend,footer{color:var(--soft);font-size:13px}
+b{font-size:clamp(20px,3.3vw,31px);font-weight:600;display:block}
+.mint{color:var(--mint)}.red{color:var(--red)}
+canvas{display:block;width:100%;height:230px;cursor:crosshair}
+.legend{justify-content:flex-start;gap:16px}
+.legend i{display:inline-block;width:14px;border-top:3px solid currentColor;vertical-align:middle;margin-right:6px}
+.legend .dash{border-top-style:dashed}
+input{accent-color:var(--mint);width:100%;margin:0;cursor:pointer}
+output{display:block;padding-top:12px;font:14px/1.6 Consolas,monospace}
+#events{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;max-height:130px;overflow:auto}
+button{font:inherit;color:#e9f4fd;padding:7px 12px;border-radius:8px;border:1px solid #435769;background:#142839;cursor:pointer}
+button:hover,button:focus{border-color:var(--mint)}
+footer{padding-bottom:20px}
+@media(max-width:670px){.stats{grid-template-columns:1fr 1fr}section{padding:15px}canvas{height:190px}}
+</style>
+<main>
+<header><div class="logo"><svg width="34" height="32" viewBox="0 0 34 32" aria-hidden="true"><path d="M2 13v6m6-13v20M14 2v28m6-20v12m6-16v20m6-13v6" stroke="#5eeac8" stroke-width="3" stroke-linecap="round"/></svg>KnowlEdge</div><span id="source"></span></header>
+<h1>Akustik drone tespiti</h1>
+<p id="meta"></p>
+<section class="stats">
+<div><small>İşlenen ses</small><b id="dur"></b></div><div><small>Alarm başlangıcı</small><b id="count" class="red"></b></div>
+<div><small>Alarm açık</small><b id="active"></b></div><div><small>İşlem süresi · p95</small><b id="lat" class="mint"></b></div>
+</section>
+<section>
+<div class="row"><h2>Karar geçmişi</h2><div class="legend"><span class="mint"><i></i>Ortalama skor</span><span><i class="dash"></i>Eşik</span><span class="red"><i></i>Alarm</span></div></div>
+<canvas id="chart" aria-label="Ses süresine göre skor ve alarm pencereleri"></canvas>
+<input type="range" id="seek" min="0" value="0" aria-label="İncelenecek pencere">
+<output id="readout" for="seek"></output>
+</section>
+<section><h2>Alarm başlangıçları</h2><div id="events"></div></section>
+<footer id="notes"></footer>
+</main>
+<script>
+"use strict";
+const [src,info,rows]=__OTURUM__;
+const el=id=>document.getElementById(id),put=(id,t)=>el(id).textContent=t;
+const fmt=(x,k=1)=>x.toLocaleString('tr-TR',{minimumFractionDigits:k,maximumFractionDigits:k});
+const n=rows.length,seek=el('seek'),cv=el('chart'),ctx=cv.getContext('2d');
+put('source',src+' kaydı  /  '+info.arka_uc+'  /  Çevrimdışı rapor');
+put('meta',fmt(info.ortalama_sn)+' sn karar penceresi   ·   Son eşik '+fmt(info.esik,2)+'   ·   '+n+' pencere   ·   Deneysel kazanç '+(info.dusuk_seviye?'açık':'kapalı'));
+put('dur',fmt(info.ses_sn)+' sn');put('active',fmt(info.alarm_suresi_sn)+' sn');put('lat',fmt(info.islem_p95_ms)+' ms');put('count',info.alarm_baslangici);
+const notes=['Tampon taşması '+info.tampon_tasmasi,'500 ms üzeri işlem '+info.butce_asimi,'Sinyalsiz pencere '+(info.sinyal_pencere.sifir||0),'Oturum sonu '+info.bitis];
+if(info.yanlis_alarm_saat!==null)notes.push('Operatör drone olmadığını bildirdi. '+fmt(info.izleme_sn)+' sn içinde saatte '+fmt(info.yanlis_alarm_saat,2)+' yanlış alarm eşdeğeri.');
+put('notes',notes.join('   ·   '));
+seek.max=n-1;
+let ilk=-1;
+rows.forEach((r,i)=>{
+ if(!r[3]||(i&&rows[i-1][3]))return;
+ if(ilk<0)ilk=i;
+ const b=document.createElement('button');b.textContent=fmt(r[0])+' sn  ↗';
+ b.onclick=()=>{seek.value=i;draw()};el('events').appendChild(b)
+});
+if(ilk<0)put('events','Bu oturumda alarm kaydedilmedi.');
+seek.value=Math.max(0,ilk);
+function draw(){
+ const w=cv.clientWidth,h=cv.clientHeight,s=window.devicePixelRatio||1;
+ cv.width=w*s;cv.height=h*s;ctx.scale(s,s);
+ const j=Number(seek.value),r=rows[j],dx=(w-52)/n,x=i=>40+dx*(i+.5),y=v=>h-32-(h-56)*v;
+ ctx.font='12px Segoe UI, sans-serif';
+ for(const v of [0,.25,.5,.75,1]){
+  ctx.fillStyle='#253849';ctx.fillRect(40,y(v),w-52,1);
+  ctx.fillStyle='#a4b8ca';ctx.fillText('%'+Math.round(v*100),0,y(v)+4)
+ }
+ rows.forEach((p,i)=>{if(p[3]){
+  ctx.fillStyle='#ff916f20';ctx.fillRect(x(i)-dx/2,24,Math.max(1,dx),h-56);
+  ctx.fillStyle='#ff916f';ctx.fillRect(x(i)-dx/2,17,Math.max(1,dx),4)
+ }});
+ for(const k of [2,1]){
+  ctx.beginPath();ctx.strokeStyle=k===2?'#a4b8ca':'#5eeac8';ctx.lineWidth=k===2?1.5:2.5;
+  ctx.setLineDash(k===2?[5,5]:[]);ctx.moveTo(40,y(rows[0][k]));
+  rows.forEach((p,i)=>ctx.lineTo(x(i),y(p[k])));ctx.lineTo(w-12,y(rows[n-1][k]));ctx.stroke()
+ }
+ ctx.fillStyle='#a4b8ca';ctx.fillText('0 sn',40,h-8);
+ const end=fmt(info.ses_sn)+' sn';ctx.fillText(end,w-12-ctx.measureText(end).width,h-8);
+ ctx.fillStyle='#ecf5ff';ctx.fillRect(x(j),20,1,h-52);ctx.beginPath();ctx.arc(x(j),y(r[1]),4,0,2*Math.PI);ctx.fill();
+ const durum=r[7]?'Öğrenme':!r[8]?'Analiz ediliyor':r[3]?'Alarm':'Alarm yok';
+ const ses={normal:'Normal',dusuk:'Seviye düşük',sifir:'Sinyal yok',kirpilma:'Kırpılma riski'};
+ put('readout',[fmt(r[0])+' sn',durum,'Skor %'+fmt(r[1]*100),fmt(r[4])+' dBFS',ses[r[6]],fmt(r[5])+' ms'].join('  ·  '))
+}
+cv.onpointerdown=e=>{seek.value=Math.floor((e.offsetX-40)*n/(cv.clientWidth-52));draw()};
+seek.oninput=draw;window.onresize=draw;draw()
+</script>
+</html>

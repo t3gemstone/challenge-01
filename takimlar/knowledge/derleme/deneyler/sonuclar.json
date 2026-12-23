@@ -1,0 +1,126 @@
+{
+ "kontrol_kumesi": "kal-v6'nın 1.035 klibinden klip başına bir 0,5 s pencere (kalibrasyon girdilerinden bağımsız) + 64 kalibrasyon girdisi",
+ "olcut": "PC emülasyonunda pencere olasılıkları; 0,9 eşiğinde 16 bit TIDL ile karar uyumu ≥ %99 ise kartta denenir",
+ "adaylar": {
+  "d0_16bit": {
+   "tanim": "Teslim: 16 bit, accuracy_level 1, 32 örnek, 5 tur",
+   "emulasyon": {
+    "kalibrasyon_uyumu_0.5_float": 1.0,
+    "kontrol_uyumu_0.9_float": 0.9942,
+    "kontrol_uyumu_0.9_16bit": 1.0,
+    "olasilik_farki_float_en_cok": 0.234,
+    "olasilik_farki_float_ort": 0.0218
+   },
+   "kart": {
+    "model_ms_ort": 19.984,
+    "model_ms_p95": 20.817,
+    "durum": "20.000 çıkarım sorunsuz"
+   }
+  },
+  "T16": {
+   "tanim": "16 bit, girdi eksenleri takaslı (1,1,51,128), çekirdekler transpoze",
+   "emulasyon": {
+    "kalibrasyon_uyumu_0.5_float": 1.0,
+    "kontrol_uyumu_0.9_float": 0.9942,
+    "kontrol_uyumu_0.9_16bit": 1.0,
+    "olasilik_farki_float_en_cok": 0.234,
+    "olasilik_farki_float_ort": 0.0218
+   },
+   "kart": {
+    "model_ms_ort": 19.628,
+    "model_ms_p95": 19.751,
+    "durum": "katman çevrimi 18,39 M (teslim 18,54 M); kazanç %2, kullanılmadı"
+   }
+  },
+  "D1": {
+   "tanim": "8 bit, accuracy_level 1, 20 örnek, 10 tur",
+   "emulasyon": {
+    "kalibrasyon_uyumu_0.5_float": 0.9844,
+    "kontrol_uyumu_0.9_float": 0.9507,
+    "kontrol_uyumu_0.9_16bit": 0.9507,
+    "olasilik_farki_float_en_cok": 0.682,
+    "olasilik_farki_float_ort": 0.0799
+   }
+  },
+  "D1b": {
+   "tanim": "8 bit, accuracy_level 1, 50 örnek, 50 tur",
+   "emulasyon": {
+    "kalibrasyon_uyumu_0.5_float": 0.9531,
+    "kontrol_uyumu_0.9_float": 0.9671,
+    "kontrol_uyumu_0.9_16bit": 0.971,
+    "olasilik_farki_float_en_cok": 0.602,
+    "olasilik_farki_float_ort": 0.0771
+   }
+  },
+  "D2": {
+   "tanim": "8 bit, accuracy_level 9: aktivasyon ve ağırlık kırpma, bias kalibrasyonu, kanal başına",
+   "emulasyon": {
+    "kalibrasyon_uyumu_0.5_float": 0.9688,
+    "kontrol_uyumu_0.9_float": 0.9614,
+    "kontrol_uyumu_0.9_16bit": 0.9614,
+    "olasilik_farki_float_en_cok": 0.532,
+    "olasilik_farki_float_ort": 0.0655
+   }
+  },
+  "D3": {
+   "tanim": "D2 + asimetrik kanal başına ölçek (quantization_scale_type 4)",
+   "emulasyon": {
+    "kalibrasyon_uyumu_0.5_float": 0.9844,
+    "kontrol_uyumu_0.9_float": 0.5556,
+    "kontrol_uyumu_0.9_16bit": 0.5517,
+    "olasilik_farki_float_en_cok": 0.517,
+    "olasilik_farki_float_ort": 0.1836
+   }
+  },
+  "D4": {
+   "tanim": "8 bit, otomatik karışık hassasiyet (mixed_precision_factor 1,2)",
+   "kart": {
+    "durum": "derleme ağ dosyası üretmedi"
+   }
+  },
+  "D5": {
+   "tanim": "8 bit taban; SE blokları, ilk ve son katmanlar 16 bit (karisik_liste.py se)",
+   "emulasyon": {
+    "kalibrasyon_uyumu_0.5_float": 0.9531,
+    "kontrol_uyumu_0.9_float": 0.5556,
+    "kontrol_uyumu_0.9_16bit": 0.5517,
+    "olasilik_farki_float_en_cok": 0.584,
+    "olasilik_farki_float_ort": 0.0763
+   }
+  },
+  "D6a": {
+   "tanim": "16 bit taban; features.4-6 ve 13-15 depthwise evrişimleri 8 bit (karisik_liste.py dw)",
+   "emulasyon": {
+    "kalibrasyon_uyumu_0.5_float": 1.0,
+    "kontrol_uyumu_0.9_float": 0.9894,
+    "kontrol_uyumu_0.9_16bit": 0.9932,
+    "olasilik_farki_float_en_cok": 0.289,
+    "olasilik_farki_float_ort": 0.0243
+   },
+   "kart": {
+    "durum": "kartta açılmadı: TIDL düğümü C7x'te oluşturulamadı (TIVX_CMD_NODE_CREATE failed)"
+   }
+  },
+  "D6b": {
+   "tanim": "D6a + aynı bloklarda genişletme evrişimi 8 bit (karisik_liste.py dwgen)",
+   "emulasyon": {
+    "kalibrasyon_uyumu_0.5_float": 0.9844,
+    "kontrol_uyumu_0.9_float": 0.9865,
+    "kontrol_uyumu_0.9_16bit": 0.9923,
+    "olasilik_farki_float_en_cok": 0.29,
+    "olasilik_farki_float_ort": 0.0394
+   },
+   "kart": {
+    "model_ms_ort": 7.789,
+    "model_ms_p95": 7.882,
+    "durum": "5.000 ve 2.000 çıkarım sorunsuz; ardından 16 bit ağ yüklenince C7x yanıtsız kaldı (2/2), kart yeniden başlatıldı"
+   }
+  }
+ },
+ "onceki_8bit_96f12a3": {
+  "tanim": "8 bit, 32 örnek, 5 tur (önceki teslim adayı)",
+  "kalibrasyon_uyumu_0.5_float": "40/64",
+  "model_ms": 5.59,
+  "durum": "kalibrasyon taramasında C7x yanıt vermez oldu"
+ }
+}

@@ -1,0 +1,10 @@
+# Betikler kartta (Linux) çalışır: her zaman LF satır sonu
+*.sh text eol=lf
+*.py text eol=lf
+*.wav binary
+*.onnx binary
+*.bin binary
+# TIDL bu metin dosyalarını CRLF ile okuyunca oturum açılırken çöküyor (20 Ara, Windows klonundan kopya)
+model/artifacts/*.txt text eol=lf
+training/oturumlar_v3a.csv text eol=lf
+training/oturumlar_v6.csv text eol=lf

@@ -1,0 +1,39 @@
+{
+ "klip_sayisi": 410,
+ "oturum_sayisi": 204,
+ "bootstrap": 10000,
+ "tohum": 0,
+ "nokta": {
+  "F1": 0.9345,
+  "duyarlilik": 0.9318,
+  "yanlis_alarm": 0.047
+ },
+ "klip_duzeyi_95": {
+  "F1": [
+   0.9052,
+   0.96
+  ],
+  "duyarlilik": [
+   0.8914,
+   0.9661
+  ],
+  "yanlis_alarm": [
+   0.0217,
+   0.0756
+  ]
+ },
+ "oturum_duzeyi_95": {
+  "F1": [
+   0.894,
+   0.9699
+  ],
+  "duyarlilik": [
+   0.8827,
+   0.9804
+  ],
+  "yanlis_alarm": [
+   0.0153,
+   0.0899
+  ]
+ }
+}
