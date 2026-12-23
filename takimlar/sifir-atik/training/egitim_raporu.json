@@ -1,0 +1,48 @@
+{
+  "ornek_sayisi": 2430,
+  "ozgun_fotograf_sayisi": 810,
+  "siniflar": [
+    "plastik",
+    "cam",
+    "metal",
+    "kagit",
+    "organik",
+    "bos"
+  ],
+  "sinif_basina_ornek": {
+    "plastik": 420,
+    "cam": 420,
+    "metal": 420,
+    "kagit": 600,
+    "organik": 330,
+    "bos": 240
+  },
+  "on_isleme": "ham",
+  "ozellik_cikarim_saglayici": "TIDL",
+  "capraz_dogrulama": {
+    "0.0001": {
+      "macro_f1": 0.9748,
+      "dogruluk": 0.9757
+    },
+    "0.001": {
+      "macro_f1": 0.9795,
+      "dogruluk": 0.9802
+    },
+    "0.01": {
+      "macro_f1": 0.9831,
+      "dogruluk": 0.9835
+    },
+    "0.03": {
+      "macro_f1": 0.9827,
+      "dogruluk": 0.9827
+    },
+    "0.1": {
+      "macro_f1": 0.8352,
+      "dogruluk": 0.8358
+    }
+  },
+  "secilen_l2": 0.01,
+  "egitim_seti_macro_f1": 0.9996,
+  "egitim_seti_dogruluk": 0.9996,
+  "tohum": 42
+}

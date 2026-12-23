@@ -1,0 +1,6 @@
+plastik
+cam
+metal
+kagit
+organik
+bos

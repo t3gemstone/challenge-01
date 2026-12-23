@@ -1,0 +1,7 @@
+# Egitim fotograflari repoya konmaz (sartname: egitim verisini paylasmak zorunlu degil)
+veri/
+__pycache__/
+*.pyc
+kamera_deneme.jpg
+cikti/
+deneme*.jpg
