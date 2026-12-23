@@ -115,11 +115,13 @@ O1 kartında, referans ortamda ve internetsiz olarak `sudo python3 olcum/calisti
 | Gecikme ortalama / p95 (ms, kesit başına) | 4,89 / 6,47 | 92,4 |
 | TIDL / CPU hızlanması | **18,9×** | 1× |
 
+Repodaki model 3. adımın modelidir. Aynı test seti üzerinde bilgisayar CPU'sunda (float, ONNX Runtime) kare doğruluğu **0,998**, makro F1 **0,997** ve tam tahta doğruluğu 3/4'tür; 2. adımın modeliyle aynı düzeydedir. O1 ölçümü bu modelle ve O1 kamerasıyla çekilecek test setiyle final teslimine kadar yenilenecektir.
+
 INT8'e geçişte doğruluk kaybı yok denecek kadar azdır. Canlı oyunda 64 kare, kamera okuma ve perspektif düzeltme dahil yaklaşık 0,4 saniyede okunur. Bir hamle art arda iki okumada aynı görülünce kabul edilir.
 
 ## Demo videosu
 
-YouTube (liste dışı): *bağlantı eklenecek*
+YouTube (liste dışı): https://youtu.be/Cbs2RKz6qHs
 
 Videoda kart, kamera ve OLED aynı karededir. Oyun kesintisiz oynanır; her hamle kameradan, kartta okunur.
 
