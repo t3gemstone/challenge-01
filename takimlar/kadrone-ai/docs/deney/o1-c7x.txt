@@ -1,0 +1,30 @@
+TI derleyici çıktısı (x86, AM67A)
+------------------------- Subgraph Information Summary -------------------------
+-------------------------------------------------------------------------------
+|          Core           |      No. of Nodes       |   Number of Subgraphs   |
+-------------------------------------------------------------------------------
+| C7x                     |                      23 |                       1 |
+| CPU                     |                       0 |                       x |
+-------------------------------------------------------------------------------
+O1 • src/o1_kontrol.py • GEMMETRIC_TIDL_DEBUG=1
+Final number of subgraphs created are : 1, - Offloaded Nodes - 23, Total Nodes - 23
+Compute on node : TIDLExecutionProvider_TIDL_0_0
+ *******   In TIDL_subgraphRtInvoke  ********
+ Sum of Layer Cycles 1026330
+*******  TIDL_subgraphRtInvoke done  ********
+O1 • üç ayrı çıkarım • get_TI_benchmark_data()
+{'ts:run_start': 2735475259900, 'ts:run_end': 2735486399495, 'ddr:read_start': 11284743808, 'ddr:read_end': 11285598016, 'ddr:write_start': 41240847168, 'ddr:write_end': 41244791360, 'ts:subgraph_subgraph_0_copy_in_start': 2735475550230, 'ts:subgraph_subgraph_0_copy_in_end': 2735476545110, 'ts:subgraph_subgraph_0_proc_start': 2735476545560, 'ts:subgraph_subgraph_0_proc_end': 2735478233910, 'ts:subgraph_subgraph_0_copy_out_start': 2735478234540, 'ts:subgraph_subgraph_0_copy_out_end': 2735486191640}
+{'ts:run_start': 2735535406865, 'ts:run_end': 2735545856020, 'ddr:read_start': 11293066496, 'ddr:read_end': 11293705152, 'ddr:write_start': 41261772224, 'ddr:write_end': 41265235200, 'ts:subgraph_subgraph_0_copy_in_start': 2735535670380, 'ts:subgraph_subgraph_0_copy_in_end': 2735536567195, 'ts:subgraph_subgraph_0_proc_start': 2735536567550, 'ts:subgraph_subgraph_0_proc_end': 2735538036160, 'ts:subgraph_subgraph_0_copy_out_start': 2735538036590, 'ts:subgraph_subgraph_0_copy_out_end': 2735545697890}
+{'ts:run_start': 2735594692725, 'ts:run_end': 2735605030910, 'ddr:read_start': 11301084608, 'ddr:read_end': 11301716864, 'ddr:write_start': 41282322752, 'ddr:write_end': 41285699520, 'ts:subgraph_subgraph_0_copy_in_start': 2735594959485, 'ts:subgraph_subgraph_0_copy_in_end': 2735595732695, 'ts:subgraph_subgraph_0_proc_start': 2735595732840, 'ts:subgraph_subgraph_0_proc_end': 2735597220500, 'ts:subgraph_subgraph_0_copy_out_start': 2735597221215, 'ts:subgraph_subgraph_0_copy_out_end': 2735604874245}
+SHA-256
+f69757ff9f0e55e9f356690e55388f4d4b38a04b020db0477e31955ff11a5e13  model/kenar.onnx
+bd36db6eecdab097b5a8783ec697116da8ca36fdaedf016bb5ac55e75c8e2757  model/nesne-maske-tidl.onnx
+cc0f7b49bf45f42c4f9fd2576fd7c1914904cc7d922a6a8841f416c17b4ae652  model/nesne-maske.onnx
+05623bc351db0fc89b62d1dc6337c958f65455a9d683e92aa971099fd3b55970  model/artifacts/allowedNode.txt
+657e22ab2f03ca3b21ea1ceb2e8921e0598702b37cf13b84e9c7d6997bc8f369  model/artifacts/onnxrtMetaData.txt
+cfe68965ceed80115d63452065e510d504cb4290a106a895b0c6c14f1f864e6c  model/artifacts/subgraph_0_tidl_io_1.bin
+3f9d357d765dfabe5dc1d1093a04a832da14eddbb93849f5c01e65af6203dc44  model/artifacts/subgraph_0_tidl_net.bin
+
+O1 • resmî jüri • calistirma.log
+$ unshare --net sh -c 'ip link set lo up && exec "$@"' sh bash degerlendir.sh
+Final number of subgraphs created are : 1, - Offloaded Nodes - 23, Total Nodes - 23

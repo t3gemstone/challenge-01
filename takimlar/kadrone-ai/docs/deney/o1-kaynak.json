@@ -1,0 +1,13 @@
+{
+  "durum": "A4 kalibrasyonu beklenirken USB kamera ve HDMI önizleme",
+  "sure_sn": 60.01,
+  "ornek_sayisi": 61,
+  "cpu_ortalama_yuzde": 138.95,
+  "rss_en_yuksek_mib": 182.42,
+  "sicaklik_en_yuksek_c": {
+    "thermal_zone0/main0-thermal": 51.709,
+    "thermal_zone1/main1-thermal": 51.709,
+    "thermal_zone2/main2-thermal": 52.371
+  },
+  "yeniden_baslatma_artisi": 0
+}

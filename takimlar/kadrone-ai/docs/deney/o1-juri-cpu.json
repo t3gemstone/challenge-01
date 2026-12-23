@@ -1,0 +1,22 @@
+{
+  "metrik_adi": "Sentetik olcum F1 @ 1 mm",
+  "metrik_degeri": 0.9791666666666666,
+  "ornek_sayisi": 120,
+  "gecikme_ort_ms": 283.5605588333162,
+  "gecikme_p95_ms": 389.5752867502779,
+  "fps": 3.5265835422049103,
+  "ek_metrikler": {
+    "f1_tespit": 0.9861111111111112,
+    "adet_dogru": 1.0,
+    "dogru_olcum": 141,
+    "eslesen": 142,
+    "hedef": 144,
+    "tahmin": 144,
+    "dis_mae_mm": 0.10668375424050108,
+    "dis_p95_mm": 0.23687944715426068,
+    "delik_mae_mm": 0.04780192938745778,
+    "delik_eslesen": 36,
+    "delik_hedef": 36,
+    "delik_tahmin": 36
+  }
+}

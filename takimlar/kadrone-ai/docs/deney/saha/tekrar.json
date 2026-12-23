@@ -1,0 +1,71 @@
+[
+  {
+    "parca": "Dikdörtgen",
+    "referans_mm": [
+      85.5,
+      53.98
+    ],
+    "radyal_k": 0.027,
+    "canli": {
+      "mm": [
+        87.3044,
+        54.6574
+      ],
+      "mutlak_hata_mm": [
+        1.8044,
+        0.6774
+      ]
+    },
+    "duzeltmesiz": {
+      "mm": [
+        87.3101,
+        54.6574
+      ],
+      "mutlak_hata_mm": [
+        1.8101,
+        0.6774
+      ]
+    },
+    "tek_kare": {
+      "mm": [
+        85.8547,
+        54.0264
+      ],
+      "mutlak_hata_mm": [
+        0.3547,
+        0.0464
+      ]
+    }
+  },
+  {
+    "parca": "Siyah daire",
+    "referans_mm": [
+      36.71
+    ],
+    "radyal_k": 0.027,
+    "canli": {
+      "mm": [
+        36.7014
+      ],
+      "mutlak_hata_mm": [
+        0.0086
+      ]
+    },
+    "duzeltmesiz": {
+      "mm": [
+        36.7215
+      ],
+      "mutlak_hata_mm": [
+        0.0115
+      ]
+    },
+    "tek_kare": {
+      "mm": [
+        36.2055
+      ],
+      "mutlak_hata_mm": [
+        0.5045
+      ]
+    }
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "mimari": "aarch64",
+  "sistem": "Ubuntu 22.04.5 LTS",
+  "python": "3.10.12",
+  "opencv": "4.5.4",
+  "numpy": "1.26.4",
+  "onnxruntime": "1.15.0",
+  "saglayicilar": [
+    "TIDLExecutionProvider",
+    "TIDLCompilationProvider",
+    "CPUExecutionProvider"
+  ],
+  "sdk_paket": "11.0-3~ubuntu22.04",
+  "ortam": true,
+  "overlay_ayari": true,
+  "maske": [
+    "TIDLExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "kenar": [
+    "CPUExecutionProvider"
+  ],
+  "sha256": {
+    "kenar.onnx": "f69757ff9f0e55e9f356690e55388f4d4b38a04b020db0477e31955ff11a5e13",
+    "nesne-maske.onnx": "cc0f7b49bf45f42c4f9fd2576fd7c1914904cc7d922a6a8841f416c17b4ae652",
+    "nesne-maske-tidl.onnx": "bd36db6eecdab097b5a8783ec697116da8ca36fdaedf016bb5ac55e75c8e2757"
+  }
+}

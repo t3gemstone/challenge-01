@@ -1,0 +1,12 @@
+sonuclar/
+__pycache__/
+__pycache__/
+*.pyc
+.venv/
+yerel-sonuc/
+*.npz
+*.log
+Tekrar-*/
+
+/yarisma/takimlar/kadrone-ai/
+/yarisma/.onceki.*/

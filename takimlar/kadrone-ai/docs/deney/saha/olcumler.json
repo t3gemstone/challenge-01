@@ -1,0 +1,40 @@
+{
+  "01": {
+    "goruntu": "01.png",
+    "kaynak": "O1 HDMI, işaretli ölçüm ekranı",
+    "kararli_ornek": 7,
+    "parca": "Siyah yuvarlak parça",
+    "boyutlar": [
+      "dış çap"
+    ],
+    "o1_mm": [
+      37.58
+    ],
+    "referans_mm": [
+      36.71
+    ],
+    "mutlak_hata_mm": [
+      0.87
+    ]
+  },
+  "02": {
+    "goruntu": "02.png",
+    "kaynak": "O1 HDMI, işaretli ölçüm ekranı",
+    "kararli_ornek": 7,
+    "parca": "Dört açıklıklı gri disk",
+    "boyutlar": [
+      "dış çap"
+    ],
+    "o1_mm": [
+      168.49
+    ],
+    "referans_mm": [
+      151.4
+    ],
+    "mutlak_hata_mm": [
+      17.09
+    ],
+    "karsilastirmaya_dahil": false,
+    "neden": "Kalın parça, ölçüm düzlemi farklı"
+  }
+}

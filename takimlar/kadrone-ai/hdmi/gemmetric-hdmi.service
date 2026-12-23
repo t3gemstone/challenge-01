@@ -1,0 +1,15 @@
+[Unit]
+Description=GemMetric O1 HDMI
+After=local-fs.target
+
+[Service]
+WorkingDirectory=/opt/gemmetric-hdmi
+ExecStart=/bin/bash hdmi/ekran.sh
+Restart=always
+RestartSec=4
+TimeoutStopSec=15
+KillSignal=SIGINT
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

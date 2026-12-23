@@ -1,0 +1,9 @@
+{
+  "training_scenes": 1400,
+  "validation_scenes": 140,
+  "source_objects_train": 787,
+  "source_objects_holdout": 150,
+  "epochs": 8,
+  "validation_iou": 0.8348962664604187,
+  "lighting_augmentation": true
+}

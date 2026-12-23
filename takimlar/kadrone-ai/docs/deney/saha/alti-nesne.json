@@ -1,0 +1,101 @@
+{
+  "kaynak": "Operatörün bildirdiği ölçümler",
+  "kural": "Girdi sırası korunur. Farklar uzun ve kısa kenar sırasıyla ekran eksi referans olarak hesaplanır. Dairede tek değer dış çaptır. Ölçüm düzlemine düz oturmayan nesneler kapsam dışında tutulur.",
+  "kayitlar": [
+    {
+      "nesne": "Kart",
+      "ekran_mm": [
+        87.1,
+        54.5
+      ],
+      "referans_mm": [
+        85.6,
+        53.7
+      ],
+      "grup": "ölçüm",
+      "fark_mm": [
+        1.5,
+        0.8
+      ]
+    },
+    {
+      "nesne": "Anahtarlık",
+      "ekran_mm": [
+        36.7
+      ],
+      "referans_mm": [
+        36.7
+      ],
+      "grup": "ölçüm",
+      "fark_mm": [
+        0.0
+      ]
+    },
+    {
+      "nesne": "A4",
+      "ekran_mm": [
+        297.1,
+        210.0
+      ],
+      "referans_mm": [
+        297.0,
+        210.0
+      ],
+      "grup": "nominal kalibrasyon kontrolü",
+      "fark_mm": [
+        0.1,
+        0.0
+      ]
+    },
+    {
+      "nesne": "Peçete",
+      "ekran_mm": [
+        118.0,
+        117.7
+      ],
+      "referans_mm": [
+        115.2,
+        116.8
+      ],
+      "grup": "ölçüm",
+      "fark_mm": [
+        1.2,
+        2.5
+      ]
+    },
+    {
+      "nesne": "Defter",
+      "ekran_mm": [
+        214.8,
+        150.8
+      ],
+      "referans_mm": null,
+      "grup": "A5, tel dahil dış boyut bilinmiyor",
+      "fark_mm": null
+    },
+    {
+      "nesne": "Yeşil nesne",
+      "ekran_mm": [
+        81.6,
+        71.3
+      ],
+      "referans_mm": [
+        79.4,
+        69.7
+      ],
+      "grup": "ölçüm",
+      "fark_mm": [
+        2.2,
+        1.6
+      ]
+    }
+  ],
+  "ozet": {
+    "nesne": 4,
+    "boyut": 7,
+    "mae_mm": 1.4,
+    "tolerans_mm": 1.0,
+    "uygun_boyut": 2,
+    "uygun_nesne": 1
+  }
+}

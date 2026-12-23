@@ -1,0 +1,8 @@
+{
+  "n_train": 48000,
+  "n_validation": 6000,
+  "epochs": 24,
+  "mae_px": 0.11683014035224915,
+  "peak_mae_px": 0.3666016761359424,
+  "elapsed_s": 0.47
+}
