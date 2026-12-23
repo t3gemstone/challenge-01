@@ -1,0 +1,9 @@
+# Egitime ALINMAYAN, yalnizca test-seti/ icin ayrilan kayitlar (her senaryodan en az bir tane).
+# Kayit bazli ayrim: ayni oturumun saniyeleri hem egitimde hem testte bulunmaz.
+kayit_uzaklasma3_20261219_203353
+kayit_engel_20261219_204411
+kayit_engel1_20261219_205105
+kayit_oto_hareket_20261219_231049
+kayit_yakin_20261216_230529
+kayit_yakin_20261217_000741
+kayit_yakin_20261219_192522
