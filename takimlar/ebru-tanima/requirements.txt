@@ -1,0 +1,2 @@
+# Ek Python paketleri. numpy ve onnxruntime (TIDL destekli) referans ortamda hazır gelir.
+Pillow==10.4.0
