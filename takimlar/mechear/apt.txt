@@ -1,0 +1,2 @@
+# Değerlendirme için sistem paketi gerekmez.
+# Canlı uygulama USB mikrofonu arecord ile okur (alsa-utils, referans imajda kurulu).

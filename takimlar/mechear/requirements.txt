@@ -1,0 +1,3 @@
+# degerlendir.sh yalnızca numpy ve onnxruntime kullanır; ikisi de referans ortamda (t3-gem-o1-edgeai 11.0)
+# hazır gelir. Kartın TIDL destekli onnxruntime'ını PyPI sürümüyle ezmemek için burada paket yoktur.
+# Canlı uygulamanın (src/app) ek paketleri: src/requirements-app.txt

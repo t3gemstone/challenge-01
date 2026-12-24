@@ -1,0 +1,35 @@
+{
+  "classes": [
+    "air_conditioner",
+    "car_horn",
+    "dog_bark",
+    "drilling",
+    "engine_idling",
+    "gun_shot",
+    "jackhammer",
+    "siren",
+    "speech_en",
+    "speech_tr",
+    "street_music"
+  ],
+  "features": {
+    "sample_rate": 16000,
+    "n_fft": 512,
+    "hop": 160,
+    "n_mels": 64,
+    "fmin": 50.0,
+    "fmax": 8000.0,
+    "log_eps": 1e-06
+  },
+  "mean": -1.476128339767456,
+  "std": 3.7679481506347656,
+  "clip_seconds": 4.0,
+  "input_shape": [
+    1,
+    1,
+    64,
+    397
+  ],
+  "opset": 11,
+  "val_macro_f1": 0.7549325618266842
+}

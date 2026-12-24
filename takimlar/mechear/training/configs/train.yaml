@@ -1,0 +1,41 @@
+# MechEar training config. Command-line flags of scripts/train.py override these values.
+cache_dir: ~/mechear_cache          # built by scripts/build_cache.py
+run_dir: runs
+name: baseline
+
+# Which rows to train on: none = raw clips, drone / tank = overlays.
+#   [none, drone, tank]  noise-robust training (default)
+#   [none]               clean-only baseline
+#   [none, drone]        cross-platform experiment (then evaluate on tank)
+train_noise_types: [none, drone, tank]
+
+model:
+  widths: [24, 48, 96, 192]
+  dropout: 0.2
+
+features: {sample_rate: 16000, n_fft: 512, hop: 160, n_mels: 64, fmin: 50.0, fmax: 8000.0}
+
+# How training clips get their noise.
+#   online: each raw clip is mixed on the fly with a new random noise segment at a new random SNR
+#   fixed:  the pre-mixed overlay files written by prepare_dataset.py
+# Validation and test always use the fixed files, so results stay comparable.
+mixing:
+  mode: online
+  p_clean: 0.25                     # share of clips left without noise
+  snr_range_db: [-12, 12]
+  repeats: 3                        # each raw clip is drawn this many times per epoch
+
+epochs: 40
+batch_size: 128
+lr: 0.002
+weight_decay: 0.01
+label_smoothing: 0.05
+class_weight_power: 0.5             # loss weight ~ (1 / class frequency) ** power; 0 disables
+num_workers: 6
+seed: 2026
+amp: false                          # the model is small; mixed precision brings little and is off by default
+
+augment:
+  gain_db: 6.0                      # random gain in [-gain_db, +gain_db]
+  max_shift_s: 0.4                  # random circular time shift
+  spec_augment: true

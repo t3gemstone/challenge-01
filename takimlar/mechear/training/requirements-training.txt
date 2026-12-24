@@ -1,0 +1,8 @@
+numpy
+scipy
+soundfile
+pyyaml
+torch            # install the CUDA build that matches your driver: https://pytorch.org/get-started/locally/
+onnx
+onnxruntime      # optional: numerical check after export, CPU reference timings
+matplotlib       # optional: hardware/draw_diagrams.py

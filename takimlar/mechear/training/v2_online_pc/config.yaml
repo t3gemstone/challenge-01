@@ -1,0 +1,41 @@
+cache_dir: ~/mechear_cache
+run_dir: runs
+name: v2_online
+train_noise_types:
+- none
+- drone
+- tank
+model:
+  widths:
+  - 24
+  - 48
+  - 96
+  - 192
+  dropout: 0.2
+features:
+  sample_rate: 16000
+  n_fft: 512
+  hop: 160
+  n_mels: 64
+  fmin: 50.0
+  fmax: 8000.0
+mixing:
+  mode: online
+  p_clean: 0.25
+  snr_range_db:
+  - -12
+  - 12
+  repeats: 3
+epochs: 40
+batch_size: 128
+lr: 0.002
+weight_decay: 0.01
+label_smoothing: 0.05
+class_weight_power: 0.5
+num_workers: 6
+seed: 2026
+amp: false
+augment:
+  gain_db: 6.0
+  max_shift_s: 0.4
+  spec_augment: true
