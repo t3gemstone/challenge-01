@@ -1,0 +1,7 @@
+numGraphNodes=58
+0:subGraphName=subgraph_0
+0:numInputs=2
+0:numOutputs=3
+0:inputIdx=0,11
+0:inDataNames=x_unfold,x_norm
+0:outDataNames=keypoints,feats,/heatmap_head/heatmap_head.2/Conv_output_0

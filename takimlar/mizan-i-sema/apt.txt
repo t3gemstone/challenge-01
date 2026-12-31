@@ -1,0 +1,2 @@
+# Degerlendirme (degerlendir.sh) icin ek sistem paketi gerekmez.
+# Canli USB kamera (C920) ucus kaydi icin opsiyonel olarak libuvc-dev kullanilir (README.md'ye bakiniz).
