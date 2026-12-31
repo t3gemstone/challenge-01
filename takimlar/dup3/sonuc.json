@@ -1,0 +1,14 @@
+{
+  "metrik_adi": "AUC",
+  "metrik_degeri": 0.9955,
+  "fps": 8.13,
+  "gecikme_ort_ms": 122.93,
+  "gecikme_p95_ms": 215.56,
+  "ornek_sayisi": 141,
+  "ek_metrikler": {
+    "F1": 0.9911,
+    "precision": 0.9823,
+    "recall": 1.0,
+    "accuracy": 0.9858
+  }
+}

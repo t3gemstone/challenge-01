@@ -1,0 +1,43 @@
+KARTTA ADIMLAR (v8)  -  erişim bilgisini (kimlik/şifre) kimseyle paylaşmayın, repoya koymayın.
+
+1) Kur ve doğrula (kart her açılışta temiz kopyadan gelir, bu adımlar her randevuda tekrarlanır)
+   unzip -o -q ses-anomali-v8.zip && cd ses-anomali
+   sudo apt install -y python3-scipy   (root icin sart: juri kodu root calistirir, ~/.local paketleri root tarafindan gorulmez)
+   python3 -m pip install --user numpy onnxruntime
+   bash kart_kontrol.sh                 # AUC 0.9949 (ya da 0.9952) çıkmalı
+
+2) Hız karşılaştırması (6-8 dk; sonuç ekrana ve ~/hiz_sonuc.txt'ye yazılır; ekran görüntüsü yeterli)
+   bash kart_hiz_testi.sh
+
+3) Mikrofon (USB mikrofon takılıyken)
+   sudo modprobe snd-usb-audio ; sudo apt install -y alsa-utils ; arecord -l       # kart numarasını not edin: plughw:X,0
+
+4) Kalibrasyon (demo düzeneğinde, motor NORMAL çalışırken; en az 3 dk)
+   sudo bash kalibrasyon.sh --sure 5 --klip 36 --cihaz plughw:X,0
+
+5) Canlı izleme
+   python3 src/infer.py --canli --pencere 5 --adim 1 --model model_kal --cihaz plughw:X,0
+   Yanlış alarm çoksa: --marj 2     Çıkış: Ctrl+C (özet satırı YAMNet kaç kez çağrıldı gösterir)
+
+6) Demo videosu: 30-90 sn, canlı, kesintisiz. Önce normal çalışan motor, sonra arıza.
+   Kalibrasyon ve demo AYNI mikrofon ve AYNI konumda olmalı.
+
+Varsayılan model fp32 YAMNet'tir (model/). INT8 sürümü model_int8/ içindedir; adım 2'de kartta hangisi daha hızlıysa
+onu --model model_int8 ile kullanın, varsayılan yapmak için README'deki talimatı izleyin.
+
+EK (v9): gurultulu ortam icin ikinci model: python3 src/infer.py --canli --model model_gurultu ... (dogrulama: bash degerlendir.sh ile varsayilan; model_gurultu icin: python3 src/degerlendir.py --test-seti test-seti --sonuc /tmp/s.json --model model_gurultu)
+
+EK (v10): TIDL (C7x) ile hizlandirma
+  1) Bir kez: sudo apt update && sudo apt install -y t3-gem-o1-edgeai t3-edgeai-firmware && sudo reboot
+     (Bu paketler lab kartinda onceden kurulu degildi; kurulunca C7x cekirdekleri acilis loguna "is now up" yazar.)
+  2) TIDL gerektirir: root + "source /opt/t3-edgeai-env" + sistem onnxruntime'i (1.15, TIDL'li) kullanici-site onnxruntime'indan once gelmeli:
+     sudo bash -c 'source /opt/t3-edgeai-env; cd ~/ses-anomali; PYTHONPATH=/usr/local/lib/python3.10/dist-packages:$HOME/.local/lib/python3.10/site-packages python3 src/infer.py --canli --pencere 5 --adim 1 --model model_int8 --cihaz plughw:X,0'
+     (scipy kullanici klasorundeyse ikinci yol gerekir; sudo icinde $HOME root'unkidir, gerekirse /home/<kullanici> yazin.)
+  3) Dogrulama: bash kart_tidl_testi.sh  (TIDL kapali/acik AUC ve sure; v10 olcumu: 0.9949/349 ms -> 0.9955/118 ms)
+  4) TIDL otomatik acilir (model/emb/tidl + TIDL saglayicili onnxruntime varsa); kapatmak icin SES_TIDL=0. Calismazsa CPU yolu aynen calisir. Artifact'lar tidl_tools 11_00_06_00 ile derlendi (kartin libtidl_onnxrt_EP 11_00_12_00 ile uyumlu; 11_00_08_00 uyumsuz).
+  NOT (kalibrasyon): kalibrasyon C7x (TIDL) ile yapilsin diye `sudo bash kalibrasyon.sh ...` calistirin (TIDL root ister). Kalibrasyon ve canli izleme
+  ayni embedding yontemini kullanmali; kalibrasyon ciktisi (model_kal/emb/emb.json) "govde": "tidl" ya da "cpu" yazar ve canli mod buna uyar.
+
+EK (v12): kartta egitim: egitim_verisi.zip ve kart_egitim.sh ses-anomali ile ayni dizine (~/) kopyalanir; cd ~/ses-anomali && cp ../kart_egitim.sh . && bash kart_egitim.sh (sudo kullanir, ~16 dk). Kartta egitilen model: model_kart/ (--model model_kart).
+
+EK (v13): video demosu: bash kart_video_demo.sh (kesintisiz ekran kaydi sirasinda; ayrinti docs/VIDEO_SENARYOSU.md).
